@@ -89,8 +89,8 @@ You can also combine these styles if you need a more complex configuration.
 
 _Example:_
 ```kotlin
-// In this case you can use a specific callback when a group of permissions are accepted and a shared callback
-when a group of permissions are permanently denied.
+// In this case you can use a specific callback when a group of permissions are 
+// accepted and a shared callback when a group of permissions are permanently denied.
 request.onAccepted { permissions -> /* Execute your code. */ }
     .permanentlyDeniedListener(MySharedPermanentlyDeniedListener())
 ```
