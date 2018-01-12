@@ -121,6 +121,31 @@ You can cache the instance of ```RuntimePermissionHandler``` to use it for all t
 #### RuntimePermissionHandler #### 
 Used to handle the runtime permissions since Android M. This component must persist across configuration changes or save its state because the permissions' request is partially handled by the OS. The entire lifecycle of the runtime permissions is specified inside this component, so, in order to implement a custom lifecycle, you need to specify a custom ```RuntimePermissionHandlerProvider``` that will provide your custom ```RuntimePermissionHandler```.
 
+#### Default lifecycle ####
+Considering a lifecycle the group of phases that passes from ```RuntimePermissionHandler.requestPermissions()``` till the end
+of ```RuntimePermissionHandler.onRequestPermissionsResult()```, the default handler notifies the ```RuntimePermissionHandler.Listener``` for maximum one event during the lifecycle.
+For example if a permission's request contains two permissions and the user accepts only one of
+them, the ```RuntimePermissionHandler.Listener``` won't be notified on the accepted permissions, but
+only on the denied one.
+
+This is done following the consideration that a permissions' request must contain only
+the permissions that are related to a single functionality, so the functionality mustn't be
+available if the user doesn't "resolve" the permissions.
+
+Every state needs a ```PermissionRequest```'s listener attached to be handled, otherwise the
+application will proceed to the next state, if any.
+
+The available states are the following.
+- rationale: happens when a permission is denied and a rationale is needed. It can be notified
+before the request is sent and after the result is received.
+- denied: happens when a permission is denied and the rationale state isn't handled. It can be
+notified after the result is received.
+- permanently denied: happens when the user selects the "never ask again" checkbox and the
+rationale/denied state isn't handled. It can be notified after the result is received.
+- accepted: happens when the user accepts **all** the permissions. It can be notified before
+the request is sent or after the result is received.
+
+
 Nonce
 -------
 A nonce is an object that can be used to interact one more time with the ```RuntimePermissionHandler```.
