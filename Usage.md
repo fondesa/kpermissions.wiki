@@ -41,7 +41,7 @@ You can receive the callbacks on these permissions' events:
 - **accepted** → notified when some permissions are accepted.
 - **denied** → notified when some permissions are denied.
 - **permanently denied** → notified when some permissions are permanently denied. This can happen only since Android M when the user checks the _never ask again_ checkbox in the dialog managed by the OS.
-- **should show rationale** → notified when some permissions needs a rationale that must be displayed to the user. In this callback it's provided also a ```PermissionNonce``` that can be used to interact one more time with the ```RuntimePermissionHandler```. By default the ```PermissionNonce``` requests the permissions again when used.
+- **should show rationale** → notified when some permissions needs a rationale that must be displayed to the user. This can happen only since Android M when the user denies the permissions. In this callback it's provided also a ```PermissionNonce``` that can be used to interact one more time with the ```RuntimePermissionHandler```. By default the ```PermissionNonce``` requests the permissions again when used.
 
 None of the callbacks are strictly necessary, use the ones you need.
 
