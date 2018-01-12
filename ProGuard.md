@@ -1,0 +1,1 @@
+This library is reflection-free so there isn't any _ProGuard_ configuration that must be done.
