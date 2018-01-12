@@ -2,7 +2,7 @@ This page will help you to discover all the currently supported features of this
 
 * [Configuration](#configuration)
 * [Callbacks](#callbacks)
-* [Lifecycle](#lifecycle)
+* [Runtime handler](#runtime-handler)
 * [Nonce](#nonce)
 * [Memory leaks](#memory-leaks)
 
@@ -31,6 +31,9 @@ val request = permissionsBuilder(Manifest.permission.CAMERA, Manifest.permission
         .build()
 ```
 
+To find more information about `RuntimePermissionHandlerProvider`, go [here](#runtime-handler).
+
+To find more information about `PermissionNonceGenerator`, go [here](#nonce).
 
 Callbacks
 -------
@@ -38,7 +41,7 @@ Callbacks
 
 
 
-Lifecycle
+Runtime handler
 -------
 
 
