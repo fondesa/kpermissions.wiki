@@ -5,6 +5,7 @@ This page will help you to discover all the currently supported features of this
 * [Runtime handler](#runtime-handler)
 * [Nonce](#nonce)
 * [Memory leaks](#memory-leaks)
+* [Under the hoods](#under-the-hoods)
 
 Configuration
 -------
@@ -186,3 +187,13 @@ _Example_
 
 Considering an ```Activity``` that wants to check the status of a permission when an action is done by the user, it's recommended to build the request and attach its listeners at ```Activity.onCreate()``` and send it when the action is done. This avoids a potential memory leak when the ```Activity``` is rotated and doesn't require the detaching of the listeners.
 
+Under the hoods
+-------
+By default this library uses ```ContextCompat``` APIs to check the permissions below Android M and a ```Fragment``` to check the runtime permissions since Android M.
+The ```Fragment``` is used to filter the callbacks to ```onRequestPermissionsResult()```.
+
+The usage of a ```Fragment``` has **not** a real performance impact because:
+- it's light-weight
+- it hasn't no UI at all
+- it's shared between permissions' requests
+- it's retained across configuration changes
