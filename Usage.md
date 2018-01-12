@@ -9,7 +9,7 @@ This page will help you to discover all the currently supported features of this
 Configuration
 -------
 The main method to start the creation of a request is the extension function ```permissionsBuilder()``` that can be used from an ```Activity``` or a ```Fragment```.
-The only necessary configuration that must be provided to create a new request is the permission's set that must be requested. Depending on your needs, you can provide one or more permissions for each request.
+The only necessary configuration that must be provided to create a new ```PermissionRequest``` is the permission's set that must be requested. Depending on your needs, you can provide one or more permissions for each request.
 
 _Example:_
 ```kotlin
@@ -95,6 +95,19 @@ request.onAccepted { permissions -> /* Execute your code. */ }
     .permanentlyDeniedListener(MySharedPermanentlyDeniedListener())
 ```
 
+All the listeners can be detached with a single method or with a specific method based on the type of the listener.
+
+_Example:_
+```kotlin
+// Detach only the listeners that you need.
+request.detachAcceptedListener()
+request.detachDeniedListener()
+request.detachPermanentlyDeniedListener()
+request.detachRationaleListener()
+// Detach all the listeners.
+request.detachAllListeners()
+```
+
 Runtime handler
 -------
 To manage the runtime permissions since Android M there are two main components:
@@ -140,6 +153,11 @@ request.onShouldShowRationale { permissions, nonce ->
 
 Memory leaks
 -------
+By default, the attached listeners are retained during orientation change. This could bring to a potential memory leak if you don't manage your listeners properly.
 
+To avoid memory leaks, it's recommended to remove the attached listeners when the instance that holds the ```PermissionRequest``` is destroyed or to attach the listeners in a method always executed during the the instance's lifecycle.
 
+_Example_
+
+Considering an ```Activity``` that wants to check the status of a permission when an action is done by the user, it's recommended to build the request and attach its listeners at ```Activity.onCreate()``` and send it when the action is done. This avoids a potential memory leak when the ```Activity``` is rotated and doesn't require the detaching of the listeners.
 
