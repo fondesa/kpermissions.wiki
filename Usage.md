@@ -110,10 +110,33 @@ Used to handle the runtime permissions since Android M. This component must pers
 
 Nonce
 -------
+A nonce is an object that can be used to interact one more time with the ```RuntimePermissionHandler```.
+There are two main components regarding the handling of the nonce:
+- ```PermissionNonceGenerator```
+- ```PermissionNonce```
 
+#### PermissionNonceGenerator ####
+Used to generate a ```PermissionNonce```. The instance of the provided ```PermissionNonce``` mustn't be cached because it must be used only one time.
 
+#### PermissionNonce ####
+When used, it interacts only one time with the ```RuntimePermissionHandler```. If you use a ```PermissionNonce``` more than once, a ```PermissionNonceUsedException``` is thrown.
 
+By default, when a ```PermissionNonce``` is used, the same set of permissions is requested again to the ```RuntimePermissionHandler```.
 
+_Example_
+```kotlin
+request.onShouldShowRationale { permissions, nonce ->
+    // Show a dialog that permits the usage of the nonce.
+    AlertDialog.Builder(this)
+            .setTitle("Request again the permissions")
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                // Use the nonce when the user presses on the positive button.
+                // By default, the [permissions] are requested again.
+                nonce.use()
+            }
+            .show()
+}
+```
 
 Memory leaks
 -------
