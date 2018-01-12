@@ -97,9 +97,16 @@ request.onAccepted { permissions -> /* Execute your code. */ }
 
 Runtime handler
 -------
+To manage the runtime permissions since Android M there are two main components:
+- ```RuntimePermissionHandlerProvider```
+- ```RuntimePermissionHandler```
 
+#### RuntimePermissionHandlerProvider ####
+This provider is used to provide an instance of ```RuntimePermissionHandler``` when the request is built. The provided instance of ```RuntimePermissionHandler``` must be available instantly.
+You can cache the instance of ```RuntimePermissionHandler``` to use it for all the requests, but you need to manage its lifecycle manually.
 
-
+#### RuntimePermissionHandler #### 
+Used to handle the runtime permissions since Android M. This component must persist across configuration changes or save its state because the permissions' request is partially handled by the OS. The entire lifecycle of the runtime permissions is specified inside this component, so, in order to implement a custom lifecycle, you need to specify a custom ```RuntimePermissionHandlerProvider``` that will provide your custom ```RuntimePermissionHandler```.
 
 Nonce
 -------
