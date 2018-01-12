@@ -11,7 +11,7 @@ Configuration
 The main method to start the creation of a request is the extension function ```permissionsBuilder()``` that can be used from an ```Activity``` or a ```Fragment```.
 The only necessary configuration that must be provided to create a new request is the permission's set that must be requested. Depending on your needs, you can provide one or more permissions for each request.
 
-_Example_:
+_Example:_
 ```kotlin
 // This is the most basic request.
 val request = permissionsBuilder(Manifest.permission.CAMERA).build()
@@ -19,7 +19,7 @@ val request = permissionsBuilder(Manifest.permission.CAMERA).build()
 
 You can define also a few others customizations that are optional. If not specified, the defaults are used.
 
-_Example_:
+_Example:_
 ```kotlin
 // This is the most customized request.
 val request = permissionsBuilder(Manifest.permission.CAMERA, Manifest.permission.SEND_SMS)
@@ -37,9 +37,63 @@ To find more information about `PermissionNonceGenerator`, go [here](#nonce).
 
 Callbacks
 -------
+You can receive the callbacks on these permissions' events:
+- **accepted** → notified when some permissions are accepted.
+- **denied** → notified when some permissions are denied.
+- **permanently denied** → notified when some permissions are permanently denied. This can happen only since Android M when the user checks the _never ask again_ checkbox in the dialog managed by the OS.
+- **should show rationale** → notified when some permissions needs a rationale that must be displayed to the user. In this callback it's provided also a ```PermissionNonce``` that can be used to interact one more time with the ```RuntimePermissionHandler```. By default the ```PermissionNonce``` requests the permissions again when used.
 
+None of the callbacks are strictly necessary, use the ones you need.
 
+There are different ways to receive callbacks about permissions' events that are equally managed, so choose the one you prefer most.
 
+#### 1. DSL ####
+Recommended if you need different callbacks and you haven't a centralized management of the events.
+
+```kotlin
+request.listeners {
+    onAccepted { permissions -> /* Execute your code. */ }
+
+    onDenied { permissions -> /* Execute your code. */ }
+
+    onPermanentlyDenied { permissions -> /* Execute your code. */ }
+
+    onShouldShowRationale { permissions, nonce -> /* Execute your code. */ }
+}
+```
+
+#### 2. Builder's extensions ####
+Recommended if you need only few callbacks and you haven't a centralized management of the events.
+
+```kotlin
+request.onAccepted { permissions -> /* Execute your code. */ }
+    .onDenied { permissions -> /* Execute your code. */ }
+    .onPermanentlyDenied { permissions -> /* Execute your code. */ }
+    .onShouldShowRationale { permissions, nonce -> /* Execute your code. */ }
+```
+
+#### 3. Normal listeners ####
+Recommended if you have a centralized management of the events.
+```kotlin
+// It must implement [PermissionListener.AcceptedListener].
+request.acceptedListener(this)
+// It must implement [PermissionListener.DeniedListener].
+request.deniedListener(this)
+// It must implement [PermissionListener.PermanentlyDeniedListener].
+request.permanentlyDeniedListener(this)
+// It must implement [PermissionListener.RationaleListener].
+request.rationaleListener(this)
+```
+
+You can also combine these styles if you need a more complex configuration. 
+
+_Example:_
+```kotlin
+// In this case you can use a specific callback when a group of permissions are accepted and a shared callback
+when a group of permissions are permanently denied.
+request.onAccepted { permissions -> /* Execute your code. */ }
+    .permanentlyDeniedListener(MySharedPermanentlyDeniedListener())
+```
 
 Runtime handler
 -------
