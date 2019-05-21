@@ -177,6 +177,15 @@ request.onShouldShowRationale { permissions, nonce ->
 }
 ```
 
+Injection
+-------
+This library is built also to easily inject the `PermissionRequest` instances inside the components which uses them. 
+
+_Example_
+
+If you use _Dagger_, you can provide the implementation of a `PermissionRequest` and use that request inside of a presenter without relying on the Android framework.
+In this way, the permissions' management can be easily mocked and tested.
+
 Memory leaks
 -------
 By default, the attached listeners are retained during orientation change. This could bring to a potential memory leak if you don't manage your listeners properly.
