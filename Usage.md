@@ -4,6 +4,7 @@ This page will help you to discover all the currently supported features of this
 * [Callbacks](#callbacks)
 * [Runtime handler](#runtime-handler)
 * [Nonce](#nonce)
+* [Injection](#injection)
 * [Memory leaks](#memory-leaks)
 * [Under the hoods](#under-the-hoods)
 
