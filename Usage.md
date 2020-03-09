@@ -1,7 +1,8 @@
 This page will help you to discover all the currently supported features of this library. The main sections are the following:
 
 * [Configuration](#configuration)
-* [Callbacks](#callbacks)
+* [Permission Request](#permission-request)
+* [Check current status](#check-status)
 * [Runtime handler](#runtime-handler)
 * [Injection](#injection)
 * [Memory leaks](#memory-leaks)
