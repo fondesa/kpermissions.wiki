@@ -2,7 +2,7 @@ This page will help you to discover all the currently supported features of this
 
 * [Configuration](#configuration)
 * [Permission Request](#permission-request)
-* [Check current status](#check-status)
+* [Check current status](#check-current-status)
 * [Runtime handler](#runtime-handler)
 * [Injection](#injection)
 * [Memory leaks](#memory-leaks)
