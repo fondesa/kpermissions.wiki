@@ -1,4 +1,4 @@
-This page will help you to discover all the currently supported features of this library. The main sections are the following:
+This page will help you to discover all the currently supported features of this library before the version 3.x. The main sections are the following:
 
 * [Configuration](#configuration)
 * [Callbacks](#callbacks)
