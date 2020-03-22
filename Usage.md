@@ -140,7 +140,7 @@ This provider is used to provide an instance of ```RuntimePermissionHandler``` w
 You can cache the instance of ```RuntimePermissionHandler``` to use it for all the requests, but you need to manage its lifecycle manually.
 
 #### RuntimePermissionHandler #### 
-Used to handle the runtime permissions since Android M. This component must persist across configuration changes or save its state because the permissions' request is partially handled by the OS. The entire lifecycle of the runtime permissions is specified inside this component, so, in order to implement a custom lifecycle, you need to specify a custom ```RuntimePermissionHandlerProvider``` that will provide your custom ```RuntimePermissionHandler```.
+Used to handle the runtime permissions since Android M. This component must persist across configuration changes or save its state because the permissions request is partially handled by the OS. The entire lifecycle of the runtime permissions is specified inside this component, so, in order to implement a custom lifecycle, you need to specify a custom ```RuntimePermissionHandlerProvider``` that will provide your custom ```RuntimePermissionHandler```.
 
 Injection
 -------
@@ -149,7 +149,7 @@ This library is built also to easily inject the `PermissionRequest` instances in
 _Example_
 
 If you use _Dagger_, you can provide the implementation of a `PermissionRequest` and use that request inside of a presenter without relying on the Android framework.
-In this way, the permissions' management can be easily mocked and tested.
+In this way, the permissions management can be easily mocked and tested.
 
 Save instance state
 -------
@@ -167,7 +167,7 @@ This can be useful, for example, in the following case:
 
 The only limitation to this is that you should add the listeners/observers to your `PermissionRequest` in a method always invoked after the state has been restored (e.g. `Activity.onCreate()`).
 
-Your request can still be sent without any limitation in any moment you require and the attached listeners will be automatically notified when the permissions' status changes.
+Your request can still be sent without any limitation in any moment you require and the attached listeners will be automatically notified when the permissions status changes.
 
 **e.g.**
 
@@ -191,5 +191,5 @@ The ```Fragment``` is used to filter the callbacks to ```onRequestPermissionsRes
 The usage of a ```Fragment``` has **not** a real performance impact because:
 - it's light-weight
 - it hasn't no UI at all
-- it's shared between permissions' requests
+- it's shared between permissions requests
 - it's retained across configuration changes
