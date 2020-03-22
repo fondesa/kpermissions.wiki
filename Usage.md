@@ -153,7 +153,7 @@ In this way, the permissions management can be easily mocked and tested.
 
 Save instance state
 -------
-This library has the ability to automatically save the instance state of your permission request and to re-attach the request to your listeners after the state has been restored.
+This library has the ability to automatically save the instance state of your permissions request and to re-attach the listeners/observers to the pending request after the state has been restored.
 
 This can be useful, for example, in the following case:
 - your Activity doesn't require any permissions by default
