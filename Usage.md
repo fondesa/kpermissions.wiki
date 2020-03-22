@@ -5,7 +5,7 @@ This page will help you to discover all the currently supported features of this
 * [Check current status](#check-current-status)
 * [Runtime handler](#runtime-handler)
 * [Injection](#injection)
-* [Memory leaks](#memory-leaks)
+* [Save instance state](#save-instance-state)
 * [Under the hoods](#under-the-hoods)
 
 Configuration
@@ -34,26 +34,6 @@ To find more information about `RuntimePermissionHandlerProvider`, go [here](#ru
 
 Permission request
 -------
-To receive the result of a permissions request, you can add a listener to the request before sending it in one of the following way:
-#### 1. Standard listener
-Recommended if you have a centralized management of the events.
-```kotlin
-// "this" must implement PermissionRequest.Listener.
-request.addListener(this)
-// Send it when necessary.
-request.send()
-```
-#### 2. In-line callback
-Recommended if you haven't a centralized management of the events.
-```kotlin
-// "this" must implement PermissionRequest.Listener.
-request.addListener { result ->
-    // Handle the result.
-}
-// Send it when necessary.
-request.send()
-```
-
 The result received from a permissions request contains a list of `PermissionStatus` (`List<PermissionStatus>`), one for each requested permission. The result list has the same size and the same order of the list of the requested permissions.
 The `PermissionStatus` contains the permission which is related to.
 The possible statuses which can be received in a callback are:
@@ -63,12 +43,71 @@ The possible statuses which can be received in a callback are:
 
 So, under API 23 only `PermissionStatus.Granted` and `PermissionStatus.Denied.Permanently` can be returned depending on their presence in the manifest.
 
+There are several ways to receive the result of a permissions request.
+#### Basic
+```kotlin
+permissionsBuilder(Manifest.permission.CAMERA).build().send { result ->
+    // Handle the result.
+}
+```
+You can also add a listener to the request before sending it in one of the following way:
+
+```kotlin
+// If you have a centralized management of the events.
+request.addListener(this)
+// If you want to receive the callback in-line.
+request.addListener { result ->
+    // Handle the result.
+}
+request.send()
+```
+
 Multiple listeners can be attached to the same request and they can be removed with the following methods:
 ```kotlin
 // Remove a specific listener.
 request.removeListener(specificListener)
 // Removes all the listeners.
 request.removeAllListeners()
+```
+
+#### LiveData
+```kotlin
+val request = permissionsBuilder(Manifest.permission.CAMERA).build()
+request.liveData().observe(this) { result ->
+    // Handle the result.
+}
+request.send()
+```
+
+#### Coroutines suspend function
+You need to add the artifact `com.github.fondesa:kpermissions-coroutines`.
+
+```kotlin
+launch {
+    val result = permissionsBuilder(Manifest.permission.CAMERA).build().sendSuspend()
+    // Handle the result.
+}
+```
+
+#### Coroutines Flow
+You need to add the artifact `com.github.fondesa:kpermissions-coroutines` and opt-in the experimental API of `Flow`.
+```kotlin
+val request = permissionsBuilder(Manifest.permission.CAMERA).build()
+launch {
+    request.flow().collect { result ->
+        // Handle the result. 
+    }
+}
+request.send()
+```
+#### RxJava 2/3
+You need to add the artifact `com.github.fondesa:kpermissions-coroutines-rx2` if you are using RxJava 2 or the artifact `com.github.fondesa:kpermissions-rx3` if you are using RxJava 3.
+```kotlin
+val request = permissionsBuilder(Manifest.permission.CAMERA).build()
+request.observe().subscribe { result ->
+    // Handle the result.
+}
+request.send()
 ```
 
 Check current status
@@ -112,16 +151,38 @@ _Example_
 If you use _Dagger_, you can provide the implementation of a `PermissionRequest` and use that request inside of a presenter without relying on the Android framework.
 In this way, the permissions' management can be easily mocked and tested.
 
-Memory leaks
+Save instance state
 -------
-By default, the attached listeners are retained during orientation change. This could bring to a potential memory leak if you don't manage your listeners properly.
+This library has the ability to automatically save the instance state of your permission request and to re-attach the request to your listeners after the state has been restored.
 
-To avoid memory leaks, it's recommended to remove the attached listeners when the instance that holds the ```PermissionRequest``` is destroyed or to attach the listeners in a method always executed during the the instance's lifecycle.
+This can be useful, for example, in the following case:
+- your Activity doesn't require any permissions by default
+- the user performs an action which requires some permissions
+- the permissions dialog is shown to the user
+- the user puts the app in the background
+- after some time the process is killed
+- the user puts the app in the foreground
+- the permissions dialog is still visible and the user accepts the permissions
+- the action should be executed instantly after the user accepted the permissions
 
-_Example_
+The only limitation to this is that you should add the listeners/observers to your `PermissionRequest` in a method always invoked after the state has been restored (e.g. `Activity.onCreate()`).
 
-Considering an ```Activity``` that wants to check the status of a permission when an action is done by the user, it's recommended to build the request and attach its listeners at ```Activity.onCreate()``` and send it when the action is done. This avoids a potential memory leak when the ```Activity``` is rotated and doesn't require the detaching of the listeners.
+Your request can still be sent without any limitation in any moment you require and the attached listeners will be automatically notified when the permissions' status changes.
 
+**e.g.**
+
+```kotlin
+override fun onCreate(savedInstanceState: Bundle?) {
+    [...]
+    val request = permissionsBuilder(Manifest.permission.CAMERA).build()
+    request.addListener { result ->
+        // Handle the result.  
+    }
+    button.setOnClickListener {
+        request.send()
+    }
+}
+```
 Under the hoods
 -------
 By default this library uses ```ContextCompat``` APIs to check the permissions below Android M and a ```Fragment``` to check the runtime permissions since Android M.
