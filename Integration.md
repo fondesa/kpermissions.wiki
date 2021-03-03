@@ -1,4 +1,4 @@
-You can download a jar from GitHub's [releases page](https://github.com/Fondesa/KPermissions/releases) or grab it from ```jcenter()``` or ```mavenCentral()```.
+You can download a jar from GitHub's [releases page](https://github.com/Fondesa/KPermissions/releases) or grab it from ```mavenCentral()```.
 
 ### Gradle ###
 
