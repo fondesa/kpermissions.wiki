@@ -19,7 +19,7 @@ _Example:_
 val request = permissionsBuilder(Manifest.permission.CAMERA).build()
 ```
 
-You can define also a custom `RuntimePermissionHandlerProvider`. If not specified, its default is used (`FragmentRuntimePermissionHandlerProvider`).
+You can define also a custom `RuntimePermissionHandlerProvider`. If not specified, its default is used (`ResultLauncherRuntimePermissionHandlerProvider`).
 
 _Example:_
 ```kotlin
