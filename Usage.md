@@ -186,10 +186,9 @@ override fun onCreate(savedInstanceState: Bundle?) {
 Under the hoods
 -------
 By default this library uses ```ContextCompat``` APIs to check the permissions below Android M and a ```Fragment``` to check the runtime permissions since Android M.
-The ```Fragment``` is used to filter the callbacks to ```onRequestPermissionsResult()```.
+The ```Fragment``` internally uses the `ActivityResultLauncher` API to request the permissions and to receive the result.
 
 The usage of a ```Fragment``` has **not** a real performance impact because:
 - it's light-weight
 - it hasn't no UI at all
 - it's shared between permissions requests
-- it's retained across configuration changes
